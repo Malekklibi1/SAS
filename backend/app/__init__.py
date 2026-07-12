@@ -1,0 +1,2 @@
+"""Restaurant SaaS backend package."""
+

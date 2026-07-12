@@ -1,0 +1,43 @@
+[project]
+name = "tunisian-restaurant-saas-backend"
+version = "0.1.0"
+description = "FastAPI backend for a single-database multi-tenant restaurant SaaS."
+requires-python = ">=3.12"
+dependencies = [
+  "asyncpg>=0.30.0",
+  "bcrypt>=4.2.0",
+  "email-validator>=2.2.0",
+  "fastapi>=0.115.0",
+  "pydantic-settings>=2.7.0",
+  "pyjwt>=2.10.0",
+  "python-multipart>=0.0.18",
+  "sqlalchemy[asyncio]>=2.0.36",
+  "uvicorn[standard]>=0.34.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx>=0.28.0",
+  "pytest>=8.3.0",
+  "pytest-asyncio>=0.25.0",
+  "ruff>=0.8.0",
+]
+
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = ["."]
+markers = [
+  "integration: requires a reachable PostgreSQL database configured by SAS_DATABASE_URL",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
